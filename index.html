@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Spec Finder · denelli.in</title>
+<meta name="description" content="Choose a brand. Find the model. Know the details. Source-linked appliance and electronics specifications.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="root">
+  <div class="file-card">
+    <header class="file-header">
+      <h1>Product Spec Finder</h1>
+      <p class="file-intro">Choose a brand. Find the model. Know the details.</p>
+    </header>
+    <nav class="app-tabs" aria-label="Spec Finder views">
+      <button type="button" id="tab-finder" class="file-button is-selected" aria-pressed="true">Find a model</button>
+      <button type="button" id="tab-compare" class="file-button" aria-pressed="false">Compare two</button>
+    </nav>
+    <div class="sf-view" id="view" aria-live="polite"></div>
+    <details class="sf-coverage" id="coverage"><summary>Catalogue coverage &amp; source limits</summary><div class="file-callout" id="coverage-body"></div></details>
+    <footer class="file-closing" id="closing"></footer>
+  </div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

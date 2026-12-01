@@ -1,0 +1,46 @@
+/* Base layer replacing the hosted-File platform components. The app stylesheet
+   (style.css) is the same file the private File uses, verbatim. */
+:root{
+  --ds-page:#ffffff;
+  --ds-raised:#f6f4f1;
+  --ds-ink:#28211f;
+  --ds-ink-2:#6f6660;
+  --ds-hairline:#e9e3dc;
+  --ds-teal:#427e70;
+  --ds-font-display:Georgia,'Times New Roman',serif;
+}
+html,body{margin:0;min-height:100%}
+body{background:var(--ds-page);color:var(--ds-ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.file-card{max-width:760px;margin:0 auto;padding:28px 20px 48px;display:flex;flex-direction:column}
+.file-header h1{font-family:var(--ds-font-display);font-weight:400;font-size:30px;letter-spacing:-.03em;margin:0 0 6px}
+.file-header .file-intro{margin:0;color:var(--ds-ink-2);font-size:13px}
+.file-group{display:block;margin:0}
+.file-group-label{display:block;font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--ds-ink-2);margin:0 0 14px}
+.file-control{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.file-control-label{font-size:12px;color:var(--ds-ink)}
+.file-field{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--ds-hairline);border-radius:6px;background:var(--ds-page);color:var(--ds-ink);font:inherit;font-size:13px;box-sizing:border-box}
+.file-field:focus-visible{outline:2px solid var(--ds-teal);outline-offset:3px}
+.file-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 16px;border:1px solid var(--ds-hairline);border-radius:8px;background:var(--ds-page);color:var(--ds-ink);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.file-button.is-selected{background:var(--ds-teal);color:#fff;border-color:transparent}
+.file-button.is-ghost{border-color:transparent;background:transparent;color:var(--ds-ink-2)}
+.file-button.is-compact{min-height:36px;padding:6px 12px;font-size:11px}
+.file-button:focus-visible{outline:2px solid var(--ds-teal);outline-offset:3px}
+.file-callout{border:1px solid var(--ds-hairline);border-left:4px solid var(--ds-teal);border-radius:8px;padding:12px 14px;font-size:12px;line-height:1.65;color:var(--ds-ink-2);background:var(--ds-raised)}
+.file-callout>strong{display:block;color:var(--ds-ink);margin-bottom:4px}
+.file-callout p{margin:6px 0}
+.file-callout.tone-warning{border-left-color:#b3541e}
+.file-facts{margin:0;font-size:12px}
+.file-facts>div{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--ds-hairline)}
+.file-facts>div:last-child{border-bottom:0}
+.file-facts dt{color:var(--ds-ink-2);margin:0}
+.file-facts dd{margin:0;color:var(--ds-ink);font-weight:550}
+.file-closing{margin-top:24px;font-size:10px;line-height:1.7;color:var(--ds-ink-2);border-top:1px solid var(--ds-hairline);padding-top:14px}
+.file-hover-underline:hover{text-decoration:underline;text-underline-offset:2px}
+a{color:var(--ds-teal)}
+.cmp-source-title summary{cursor:pointer;color:var(--ds-teal)}
+.cmp-source-title p{margin:4px 0;white-space:pre-wrap}
+@media(max-width:479px){
+  .file-card{padding:20px 14px 40px}
+  .file-header h1{font-size:25px}
+  .file-facts>div{grid-template-columns:minmax(0,1fr);gap:2px}
+}
