@@ -1,7 +1,7 @@
 import{matchesModel}from'./search.js';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const [idx,photos]=await Promise.all([fetch('data/index.json').then(r=>r.json()),fetch('data/photos.json').then(r=>r.json())]);
+const [idx,photos,purls]=await Promise.all([fetch('data/index.json').then(r=>r.json()),fetch('data/photos.json').then(r=>r.json()),fetch('data/photo-urls.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]);
 const items=idx.items.map(([id,brand,model,category,identityOnly])=>({id,brand,model,category,identityOnly:!!identityOnly}));
 const brands=idx.brands,fileOf=Object.fromEntries(brands.map(b=>[b.b,b.f])),catsOf=Object.fromEntries(brands.map(b=>[b.b,b.cats]));
 const cache=new Map();
@@ -84,8 +84,8 @@ async function draw(){
   cols=[...cnt.entries()].filter(([l])=>!/^(Product name|Brand|Model( Name| Number)?|SKU)$/i.test(l)).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);}
  const head=`<div class="nlx-row nlx-head" role="row"><span>Model</span>${cols.map(c=>`<span title="${esc(c)}">${esc(c)}</span>`).join('')}${recs?'<span class="nlx-c">Fields</span>':'<span>Category</span>'}<span class="nlx-act"></span></div>`;
  const rows=pageItems.map(it=>{
-  const r=recs?recs[it.id]:null,f=fieldsOf(r),img=photos[it.model]||(r&&(r.photo||r.image))||'';
-  const th=img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<span class="nlx-ph" aria-hidden="true">${esc((it.category||'?').slice(0,1))}</span>`;
+  const r=recs?recs[it.id]:null,f=fieldsOf(r),img=photos[it.model]||(r&&(r.photo||r.image))||purls[it.id]||'';
+  const th=img?`<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nlx-ph',textContent:'No photo'}))">`:`<span class="nlx-ph" title="No official photo found for this model">No photo</span>`;
   const cells=cols.map(c=>{const x=f.find(y=>y.label===c);return`<span data-l="${esc(c)}"><em>${x?esc(String(x.value).slice(0,40)):'—'}</em></span>`;}).join('');
   const pct=recs?Math.round(100*f.length/maxF):0;
   const ring=recs?`<span class="nlx-c"><span class="nlx-ring" style="--p:${pct}" title="${f.length} fields captured (${pct}% of the most-complete record in this filter)"><b>${f.length}</b></span></span>`:`<span><em>${esc(it.category||'Other')}</em></span>`;

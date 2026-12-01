@@ -35,3 +35,6 @@ body.nlx-wide .file-card{max-width:1440px!important}
  .nlx-act{grid-column:1/-1;justify-content:flex-start}
  .nlx-c{justify-content:flex-start}
 }
+
+.nlx-ph{font-size:10px!important;font-weight:600!important;color:var(--ds-muted,#8b95a5)!important;border:1px dashed rgba(139,149,165,.4)}
+.nlx-name img{background:#fff;padding:2px}
