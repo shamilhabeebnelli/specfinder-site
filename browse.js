@@ -5,7 +5,7 @@ const [idx,photos,purls]=await Promise.all([fetch('data/index.json').then(r=>r.j
 const items=idx.items.map(([id,brand,model,category,identityOnly])=>({id,brand,model,category,identityOnly:!!identityOnly}));
 const brands=idx.brands,fileOf=Object.fromEntries(brands.map(b=>[b.b,b.f])),catsOf=Object.fromEntries(brands.map(b=>[b.b,b.cats]));
 const cache=new Map();
-async function loadBrand(b){if(!cache.has(b))cache.set(b,fetch(fileOf[b]).then(r=>r.json()).then(d=>Object.fromEntries(d.records.map(x=>[x.id,x]))));return cache.get(b);}
+async function loadBrand(b){if(!cache.has(b))cache.set(b,Promise.all(fileOf[b].split(',').map(u=>fetch(u).then(r=>r.json()))).then(ds=>Object.fromEntries(ds.flatMap(d=>d.records).map(x=>[x.id,x]))));return cache.get(b);}
 const fieldsOf=r=>(r&&r.groups?r.groups.flatMap(g=>g.items):[]);
 const S={brand:'',cat:'All',q:'',real:false,sort:'az',page:1,pick:[]},PER=25;
 const tabs=document.querySelector('.app-tabs'),view=$('view');
