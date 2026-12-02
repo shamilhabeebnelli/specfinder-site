@@ -1,13 +1,12 @@
 <p align="center"><img src="logo.svg" width="72" alt="Product Spec Finder logo"></p>
 
-# [Product Spec Finder](https://shamilhabeebnelli.github.io/specfinder-site/)
+# [Product Spec Finder](https://specfinder.denelli.in/)
 
 Choose a brand. Find the model. Know the details. Source-linked specifications
 for appliances and electronics sold in India, with spacing/hyphen/case-insensitive
 model search and a collision-safe compare view.
 
-**Live site:** https://shamilhabeebnelli.github.io/specfinder-site/
-(moves to a denelli.in subdomain once the domain owner adds the DNS record)
+**Live site:** https://specfinder.denelli.in/
 
 ## How the live lookup works
 
