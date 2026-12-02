@@ -1,7 +1,7 @@
 import{matchesModel}from'./search.js';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const [idx,photos,purls]=await Promise.all([fetch('data/index.json').then(r=>r.json()),fetch('data/photos.json').then(r=>r.json()),Promise.all(Array.from({length:17},(_,i)=>fetch('data/pu-'+(i==16?'haier':i)+'.json').then(r=>r.ok?r.json():{}).catch(()=>({})))).then(a=>{const m={};a.forEach(o=>{for(const k in o)m[k]=/^(https?:\/\/|img\/)/.test(o[k])?o[k]:'https://cdn.shopify.com/s/files/1/'+o[k]});return m})]);
+const [idx,photos,purls]=await Promise.all([fetch('data/index.json').then(r=>r.json()),fetch('data/photos.json').then(r=>r.json()),Promise.all(Array.from({length:18},(_,i)=>fetch('data/pu-'+(i==16?'haier':i==17?'t3':i)+'.json').then(r=>r.ok?r.json():{}).catch(()=>({})))).then(a=>{const m={};a.forEach(o=>{for(const k in o)m[k]=/^(https?:\/\/|img\/)/.test(o[k])?o[k]:'https://cdn.shopify.com/s/files/1/'+o[k]});return m})]);
 const items=idx.items.map(([id,brand,model,category,identityOnly])=>({id,brand,model,category,identityOnly:!!identityOnly}));
 const brands=idx.brands,fileOf=Object.fromEntries(brands.map(b=>[b.b,b.f])),catsOf=Object.fromEntries(brands.map(b=>[b.b,b.cats]));
 const cache=new Map();
