@@ -5,7 +5,7 @@ Output: data/pu-0..15.json shards ({record id: image path under https://cdn.shop
 Misses are kept in data/photo-miss.json. Resumable, polite (two workers per host, each one request every 0.7 s). Never invents an image.
 Usage: python3 tools/fetch_photos.py [seconds budget]"""
 import json, glob, sys, time, threading, urllib.request, urllib.error, re, os
-HOSTS = {'myborosil.com', 'www.wonderchef.com', 'www.shop.preethi.in'}
+HOSTS = {'myborosil.com', 'www.wonderchef.com', 'www.shop.preethi.in', 'glenindia.com', 'www.crompton.co.in'}
 PRE = 'https://cdn.shopify.com/s/files/1/'
 budget = float(sys.argv[1]) if len(sys.argv) > 1 else 100
 done = {}
